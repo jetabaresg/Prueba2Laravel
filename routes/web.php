@@ -17,3 +17,7 @@ use App\Http\Controllers\AuthorBookController;
 Route::resource('authors',AuthorController::class);
 Route::resource('books',BookController::class);
 Route::resource('author_books',AuthorBookController::class);
+
+Route::get("/test",function(){
+    return "Probando el middleware";
+})->middleware('test');

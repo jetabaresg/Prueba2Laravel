@@ -33,13 +33,12 @@
             <button type="submit">Guardar</button>
         </form>
     </div>
-
     <table>
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Nombre Autor</th>
-                <th>Titulo Libro</th>
+                <th>libro</th>
+                <th>Author</th>
             </tr>
         </thead>
         <tbody>
@@ -48,11 +47,22 @@
                     <td>{{ $author_book->id }}</td>
                     <td>{{ $author_book->author->name }}</td>
                     <td>{{ $author_book->book->title }}</td>
+                    <td>
+                        <a href="{{route(author_books.destroy),$author_book->id "method="post">
+                            @csrf
+                            @method('post')
+                            <button type="submit">Borrar</button>
+                        </a>    
+                        <a href="{{route(author_books.edit),$author_book->id "method="get">
+                            @csrf
+                            @method('get')
+                            <button type="submit">Editar</button>
+                        </a>
+                    </td>
                 </tr>
-            @endforeach
+            @endforeach 
         </tbody>
     </table>
-
 </body>
 
 </html>

@@ -24,4 +24,15 @@ class AuthorBookController extends Controller
         $author_book->save();
         return redirect()->route('author_books.index');
     }
+    public function destroy($id)
+    {
+        $author_book=authorbook::find($id);
+        $author_book->delete();
+        return redirect()->route('author_books.index');
+    }
+    public function edit($id)
+    {
+        $author_book=authorbook::find($id);
+        return view('datos_edit')->with('author_book',$author_book);
+    }
 }
